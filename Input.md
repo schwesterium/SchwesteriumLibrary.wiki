@@ -100,3 +100,26 @@ public class GameManager : MonoBehaviour
     }
 }
 ```
+
+## ControlPathのユーティリティクラス
+
+InputActionを作成するために、毎回コントロールパスを手打ちするのは面倒なため、これらをまとめたクラスが`SchwesteriumLibrary/Input/ControlPath`に格納されています。
+```csharp
+//<Keyboard>/wとか<Gamepad>/buttonSouthとか書きたくない！！！
+//パスなんて覚えてないし～
+moveAction.AddCompositeBinding("Dpad")
+    .With("Up", "<Keyboard>/w", groups: "Keyboard")
+    .With("Down", "<Keyboard>/s", groups: "Keyboard")
+    .With("Left", "<Keyboard>/a", groups: "Keyboard")
+    .With("Right", "<Keyboard>/d", groups: "Keyboard");
+```
+
+このユーティリティクラスを使うことで、上記のコードが下記のように書けます。
+```csharp
+//インテリセンスに出るから指定が楽 :)
+moveAction.AddCompositeBinding("Dpad")
+    .With("Up", KeyboadPaths.W, groups: "Keyboard")
+    .With("Down", KeyboadPaths.S, groups: "Keyboard")
+    .With("Left", KeyboadPaths.A, groups: "Keyboard")
+    .With("Right", KeyboadPaths.D, groups: "Keyboard");
+```
