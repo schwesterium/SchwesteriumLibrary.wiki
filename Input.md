@@ -12,3 +12,91 @@ InputSystemを利用したスクリプトがまとめられています
 2. 入力ハンドラで`SetUpAction()`と`ReleaseAction()`をoverrideし、入力を取りたいInputActionの作成とイベント解除を実装する
 3. プレイヤークラスで`IInputHandlerOwner<T>`を実装。また、入力ハンドラの生成もこのクラスで行う
 4. ゲームの管理クラスで`LocalMultiplayManager<T>`を生成し、初期化と入力デバイスの登録を行う
+
+例
+```csharp
+public class InputHandler : MultiPlayInputHandlerBase
+{
+    public event Action<Vector2> OnMove;
+
+    protected override void SetUpAction()
+    {
+        //Actionの追加
+        var moveAction = _map.AddAction("Move",InputActionType.Value,);
+
+        //各ActionにBindingを追加する
+        moveAction.AddBinding("<Gamepad>/leftStick", groups: "Gamepad");
+        moveAction.AddCompositeBinding("Dpad")
+            .With("Up", "<Keyboard>/w", groups: "Keyboard")
+            .With("Down", "<Keyboard>/s", groups: "Keyboard")
+            .With("Left", "<Keyboard>/a", groups: "Keyboard")
+            .With("Right", "<Keyboard>/d", groups: "Keyboard");
+        
+        //イベントの登録
+        moveAction.performed += context => OnMove?.Invoke(context.ReadValue<Vector2>());
+        moveAction.canceled += context => OnMove?.Invoke(new Vector2(0, 0));
+    }
+
+    protected override void ReleaseAction()
+    {
+       OnMove = null;
+    }
+}
+```
+
+```csharp
+public class Player : MonoBehaviour, IInputHandlerOwner<PlayerInputHandler>
+{
+    private PlayerInputHandler _handler = null;
+
+    private void Awake()
+    {
+        _inputHandler = new();
+
+        _inputHandler.OnMove += HandleMove;
+    }
+
+    public PlayerInputHandler GetInputHandler()
+    {
+        return _handler;
+    }
+
+    private void HandleMove(Vector2 moveDirection)
+    {
+        ...
+    }
+}
+```
+
+```csharp
+using SchwesteriumLibrary.Input;
+using UnityEngine;
+
+public class GameManager : MonoBehaviour
+{
+    LocalMultiplayManager<PlayerInputHandler> _manager = null;
+
+
+    [SerializeField]
+    GameObject[] _playerObjects = new GameObject[2];
+
+
+    void Start()
+    {
+        _manager = new LocalMultiplayManager<PlayerInputHandler>(
+            2,                //最大人数
+            _playerObjects ,  //プレイヤーPrefab
+            false,            //キーボード許可
+            true              //接続済みデバイスのInit時登録
+        );
+
+        _manager .Init();
+    }
+
+
+    void OnDestroy()
+    {
+        _manager .Dispose();
+    }
+}
+```
