@@ -123,3 +123,8 @@ moveAction.AddCompositeBinding("Dpad")
     .With("Left", KeyboadPaths.A, groups: "Keyboard")
     .With("Right", KeyboadPaths.D, groups: "Keyboard");
 ```
+
+## PlayerInputHandlerBaseの利用方法
+
+ローカルマルチの実装方法に記載されている、例 InputHandlerクラスと同様で、`PlayerInputHandlerBase`を継承し、InputActionの作成とイベント解除を実装します。
+それをプレイヤークラスで生成してください。
