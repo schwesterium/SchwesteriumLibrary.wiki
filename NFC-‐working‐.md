@@ -36,3 +36,11 @@ type 54 = T
 id は0なため省略
 
 data => 02-65-6E-30-30...30-FE
+
+```
+            //MIFARE Ultralight Cの0x00~0x2Bのメモリをログに流す
+            //MIFARE データシート https://www.nxp.com/docs/en/data-sheet/MF0ICU2.pdf
+
+            //IDmを取得するAPDUコマンド
+            //https://learn.microsoft.com/ja-jp/windows-hardware/drivers/nfc/storage-card-requirements
+```
