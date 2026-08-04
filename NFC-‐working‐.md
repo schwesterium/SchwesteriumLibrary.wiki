@@ -16,6 +16,7 @@ NDEF Message
 |Id Length|~|~|~|~|~|~|Id Length|IL == 0 ? null : {Id Length}byte|
 |Payload|~|~|~|~|~|~|Payload|{Payload Length}byte|
 
+Payload Lengthが4byteである場合は、ビックエンディアンで読み込む必要がある。
 
 MIFARE Ultralight C NDEF formatted
 
@@ -37,8 +38,7 @@ MIFARE Ultralight C NDEF formatted
 04h 01-03-A0-0C
 05h 34
 ```
-Lock Control TLV **-** 3byte **-** Lock Area(上位4bit:ページの数,下位4bit:LockAreaで使われるビット数) **-** LoackAreaのサイズをbit数で表す
-なんかのbyte数(後で調べる)
+Lock Control TLV **-** 3byte **-** Lock Area(上位4bit:ページの数,下位4bit:LockAreaで使われるビット数) **-** LoackAreaのサイズをbit数で表す **-** なんかのbyte数(後で調べる)
 
 03 NDEF Message TLV
 
