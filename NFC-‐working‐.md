@@ -21,7 +21,10 @@ MIFARE Ultralight C NDEF formatted
 09h 30-30-30-FE ...
 0Ah 00-00-00-00 ...
 ```
+03 NDEF Message TLV
+10 Length = 16
 
+-VVV- Value -VVV-
 D1 11010001
 sr = 1, id = 0
 
