@@ -1,4 +1,6 @@
 MIFARE Ultralight C NDFM formatted
+
+```
 04-07-8B-00 シリアルナンバー
 6A-FE-12-90 シリアルナンバー
 16-48-00-00 シリアルナンバー/internal/lock byte/lock byte
@@ -15,3 +17,4 @@ E1-10-12-00 OTP
 00-00-00-00
 00-00-00-00
 00-00-00-00
+```
