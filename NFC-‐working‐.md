@@ -32,6 +32,14 @@ MIFARE Ultralight C NDEF formatted
 09h 30-30-30-FE ...
 0Ah 00-00-00-00 ...
 ```
+
+```
+04h 01-03-A0-0C
+05h 34
+```
+Lock Control TLV - 3byte - Lock Area(上位4bit:ページの数,下位4bit:LockAreaで使われるビット数) - LoackAreaのサイズをbit数で表す
+なんかのbyte数(後で調べる)
+
 03 NDEF Message TLV
 
 10 Length = 16
