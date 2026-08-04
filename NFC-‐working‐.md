@@ -1,4 +1,4 @@
-MIFARE Ultralight C NDEFformatted
+MIFARE Ultralight C NDEF formatted
 
 ```
 00h 04-07-8B-00 シリアルナンバー
@@ -13,9 +13,10 @@ MIFARE Ultralight C NDEFformatted
 09h 30-30-30-FE ...
 0Ah 00-00-00-00 ...
 ```
+NDEFはTLV方式 (Type Length Value)
 
 NDEF Message
-- NDEF Record
-- NDEF Record
-- NDEF Record
+- NDEF Record[0]
+- NDEF Record[1]
+- NDEF Record[2]
 ...
