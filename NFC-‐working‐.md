@@ -1,3 +1,11 @@
+NDEFはTLV方式 (Type Length Value)
+
+NDEF Message
+- NDEF Record[0]
+- NDEF Record[1]
+- NDEF Record[2]
+...
+
 MIFARE Ultralight C NDEF formatted
 
 ```
@@ -13,10 +21,18 @@ MIFARE Ultralight C NDEF formatted
 09h 30-30-30-FE ...
 0Ah 00-00-00-00 ...
 ```
-NDEFはTLV方式 (Type Length Value)
 
-NDEF Message
-- NDEF Record[0]
-- NDEF Record[1]
-- NDEF Record[2]
-...
+D1 11010001
+sr = 1, id = 0
+
+type len 01
+
+pay len 0D = 13
+
+id lenは0なため省略
+
+type 54 = T
+
+id は0なため省略
+
+data => 02-65-6E-30-30...30-FE
