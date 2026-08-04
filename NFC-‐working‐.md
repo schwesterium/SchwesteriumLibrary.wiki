@@ -6,6 +6,17 @@ NDEF Message
 - NDEF Record[2]
 ...
 
+|0|1|2|3|4|5|6|7|note|
+|---|---|---|---|---|---|---|---|---|
+|MB|ME|CF|SR|IL|TNF|TNF|TNF|
+|Type Length|~|~|~|~|~|~|Type Length|
+|Payload Length|~|~|~|~|~|~|Payload Length|SR == 1 ? 1byte : 4byte|
+|Id Length|~|~|~|~|~|~|Id Length|IL == 0 ? null : 1byte|
+|Type Length|~|~|~|~|~|~|Type Length|{Type Length}byte|
+|Id Length|~|~|~|~|~|~|Id Length|IL == 0 ? null : {Id Length}byte|
+|Payload|~|~|~|~|~|~|Payload|{Payload Length}byte|
+
+
 MIFARE Ultralight C NDEF formatted
 
 ```
@@ -50,3 +61,5 @@ data => 02-65-6E-30-30...30-FE
             //IDmを取得するAPDUコマンド
             //https://learn.microsoft.com/ja-jp/windows-hardware/drivers/nfc/storage-card-requirements
 ```
+
+Valueの中にヘッダーが2つあったとしても
