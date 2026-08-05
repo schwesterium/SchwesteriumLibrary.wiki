@@ -25,6 +25,10 @@ NFC Forum Tag
 - type4 ISO/IEC 14443
 - type5 ISO/IEC 15693
 
+ISO/IEC 14443
+- typeA（NXP社）
+- typeB（モトローラ社）
+
 NTAG 213/215/216 は全てtype2
 
 ```
