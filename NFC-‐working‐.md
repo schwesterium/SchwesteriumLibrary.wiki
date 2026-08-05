@@ -18,6 +18,8 @@ NDEF Message
 
 Payload Lengthが4byteである場合は、ビックエンディアンで読み込む必要がある。
 
+NFC ∈ RFID
+
 NFC Forum Tag
 - type1
 - type2 MIFAER Ultralight (NXP社のタグ)
