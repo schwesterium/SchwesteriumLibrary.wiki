@@ -20,7 +20,7 @@ Payload Lengthが4byteである場合は、ビックエンディアンで読み�
 
 NFC Forum Tag
 - type1
-- type2 MIFAER Ultralight
+- type2 MIFAER Ultralight (NXP社のタグ)
 - type3 ISO/IEC 18092,JIS X 6319-4
 - type4 ISO/IEC 14443
 - type5 ISO/IEC 15693
