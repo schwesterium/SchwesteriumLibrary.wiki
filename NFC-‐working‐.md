@@ -20,15 +20,14 @@ Payload Lengthが4byteである場合は、ビックエンディアンで読み�
 
 NFC Forum Tag
 - type1
-- type2
-- type3 ISO
-- type4 ISO/JIS-X
-- type5 
-
-MIFARE Ultralight C NDEF formatted
+- type2 MIFAER Ultralight
+- type3 ISO/IEC 18092,JIS X 6319-4
+- type4 ISO/IEC 14443
+- type5 ISO/IEC 15693
 
 ```
-書き込み済み
+MIFARE Ultralight C NDEF formatted *書き込み済み
+
 00h 04-07-8B-00 シリアルナンバー
 01h 6A-FE-12-90 シリアルナンバー
 02h 16-48-00-00 シリアルナンバー/internal/lock byte/lock byte
