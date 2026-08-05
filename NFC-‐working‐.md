@@ -18,6 +18,13 @@ NDEF Message
 
 Payload Lengthが4byteである場合は、ビックエンディアンで読み込む必要がある。
 
+NFC Forum Tag
+- type1
+- type2
+- type3 ISO
+- type4 ISO/JIS-X
+- type5 
+
 MIFARE Ultralight C NDEF formatted
 
 ```
