@@ -1,3 +1,60 @@
+## EasingUtility
+###### 継承 : なし
+イージング関数を提供するクラス。[easings.net](https://easings.net/ja#) で定義されている各種イージングカーブを `float` の正規化された時間 `x`(0~1)から算出する
+
+### 列挙型
+**EaseType**
+```
+Linear, 
+InSine, OutSine, InOutSine, 
+InQuad, OutQuad, InOutQuad, 
+InCubic, OutCubic, InOutCubic, 
+InQuart, OutQuart, InOutQuart, 
+InQuint, OutQuint, InOutQuint, 
+InExpo, OutExpo, InOutExpo, 
+InCirc, OutCirc, InOutCirc, 
+InBack, OutBack, InOutBack, 
+InElastic, OutElastic, InOutElastic, 
+InBounce, OutBounce, InOutBounce
+```
+
+### Static関数
+|定義|メソッドの説明|戻り値の説明|
+|---|---|---|
+|float Evaluate(float x, EaseType type)|指定した `EaseType` に対応するイージング関数を実行する|イージング適用後の値|
+|float EaseInSine(float x)|Sine系 Ease-In|イージング適用後の値|
+|float EaseOutSine(float x)|Sine系 Ease-Out|イージング適用後の値|
+|float EaseInOutSine(float x)|Sine系 Ease-InOut|イージング適用後の値|
+|float EaseInQuad(float x)|Quad系 Ease-In (x^2)|イージング適用後の値|
+|float EaseOutQuad(float x)|Quad系 Ease-Out|イージング適用後の値|
+|float EaseInOutQuad(float x)|Quad系 Ease-InOut|イージング適用後の値|
+|float EaseInCubic(float x)|Cubic系 Ease-In (x^3)|イージング適用後の値|
+|float EaseOutCubic(float x)|Cubic系 Ease-Out|イージング適用後の値|
+|float EaseInOutCubic(float x)|Cubic系 Ease-InOut|イージング適用後の値|
+|float EaseInQuart(float x)|Quart系 Ease-In (x^4)|イージング適用後の値|
+|float EaseOutQuart(float x)|Quart系 Ease-Out|イージング適用後の値|
+|float EaseInOutQuart(float x)|Quart系 Ease-InOut|イージング適用後の値|
+|float EaseInQuint(float x)|Quint系 Ease-In (x^5)|イージング適用後の値|
+|float EaseOutQuint(float x)|Quint系 Ease-Out|イージング適用後の値|
+|float EaseInOutQuint(float x)|Quint系 Ease-InOut|イージング適用後の値|
+|float EaseInExpo(float x)|指数関数的 Ease-In<br>x=0のとき0を返す特殊処理あり|イージング適用後の値|
+|float EaseOutExpo(float x)|指数関数的 Ease-Out<br>x=1のとき1を返す特殊処理あり|イージング適用後の値|
+|float EaseInOutExpo(float x)|指数関数的 Ease-InOut<br>x=0,1で特殊処理あり|イージング適用後の値|
+|float EaseInCirc(float x)|円弧を用いた Ease-In|イージング適用後の値|
+|float EaseOutCirc(float x)|円弧を用いた Ease-Out|イージング適用後の値|
+|float EaseInOutCirc(float x)|円弧を用いた Ease-InOut|イージング適用後の値|
+|float EaseInBack(float x)|一度オーバーシュートしてから戻る Ease-In|イージング適用後の値|
+|float EaseOutBack(float x)|一度オーバーシュートしてから戻る Ease-Out|イージング適用後の値|
+|float EaseInOutBack(float x)|一度オーバーシュートしてから戻る Ease-InOut|イージング適用後の値|
+|float EaseInElastic(float x)|バネのように弾む Ease-In<br>x=0,1で特殊処理あり|イージング適用後の値|
+|float EaseOutElastic(float x)|バネのように弾む Ease-Out<br>x=0,1で特殊処理あり|イージング適用後の値|
+|float EaseInOutElastic(float x)|バネのように弾む Ease-InOut<br>x=0,1で特殊処理あり|イージング適用後の値|
+|float EaseInBounce(float x)|バウンドする Ease-In<br>内部でEaseOutBounceを反転して利用|イージング適用後の値|
+|float EaseOutBounce(float x)|バウンドする Ease-Out|イージング適用後の値|
+|float EaseInOutBounce(float x)|バウンドする Ease-InOut<br>内部でEaseOutBounceを利用|イージング適用後の値|
+
+***
+
 ## MathUtility
 数学的計算のためのヘルパー
 
