@@ -1,2 +1,3 @@
-FixedCameraShaker
-固定カメラ用の振動スクリプト
+## FixedCameraShaker
+###### 継承 : MonoBehaviour
+
