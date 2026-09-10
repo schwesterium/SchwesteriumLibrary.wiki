@@ -1,0 +1,2 @@
+FixedCameraShaker
+固定カメラ用の振動スクリプト
