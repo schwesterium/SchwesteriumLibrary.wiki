@@ -1,5 +1,6 @@
 ## EasingUtility
 継承 : なし
+
 イージング関数を提供するクラス。[easings.net](https://easings.net/ja#) で定義されている各種イージングカーブを `float` の正規化された時間 `x`(0~1)から算出する
 
 ### 列挙型
